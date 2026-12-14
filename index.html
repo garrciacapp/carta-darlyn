@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Para Darlyn — De Cristian</title>
+    
+    <!-- Tipografías elegantes de Google Fonts con respaldo del sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABLES DE DISEÑO Y PALETA DE COLORES ESTRICTA
+           ========================================================================== */
+        :root {
+            --bg-burgundy: #240B12;
+            --bg-wine: #35101B;
+            --accent-dark-red: #7D1E32;
+            --accent-luminous-red: #C33B50;
+            --parchment-cream: #F5EBDD;
+            --text-warm-brown: #594239;
+            --text-light-cream: #F5EBDD;
+            
+            --font-serif-display: 'Cormorant Garamond', Georgia, serif;
+            --font-letter-body: 'Lora', Georgia, serif;
+            --font-handwriting: 'Caveat', cursive;
+            
+            --transition-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ==========================================================================
+           2. RESET Y ESTILOS BASE (SIN RUIDO VISUAL, SIN SCROLL HORIZONTAL)
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            background-color: var(--bg-burgundy);
+            color: var(--text-light-cream);
+            font-family: var(--font-serif-display);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Iluminación rojiza muy sutil detrás del elemento principal */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85vw;
+            height: 85vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, rgba(125, 30, 50, 0.22) 0%, rgba(36, 11, 18, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Gestión de escenas */
+        .scene {
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 1.1s var(--transition-cinematic), visibility 1.1s;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+        }
+
+        /* Botones minimalistas y elegantes con áreas táctiles amplias */
+        .btn-minimal {
+            background: transparent;
+            color: var(--text-light-cream);
+            border: 1px solid rgba(195, 59, 80, 0.45);
+            padding: 0.9rem 2.2rem;
+            min-height: 48px;
+            border-radius: 999px;
+            font-family: var(--font-serif-display);
+            font-size: 1.15rem;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            transition: all 0.45s var(--transition-cinematic);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-minimal:hover, .btn-minimal:focus-visible {
+            border-color: var(--accent-luminous-red);
+            background-color: rgba(125, 30, 50, 0.25);
+            box-shadow: 0 0 25px rgba(195, 59, 80, 0.25);
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .btn-minimal:active {
+            transform: scale(0.97);
+        }
+
+        /* ==========================================================================
+           3. PRIMERA ESCENA: LA APARICIÓN (SVG TRAZADO LUMINOSO)
+           ========================================================================== */
+        #scene-intro {
+            text-align: center;
+            gap: 1.75rem;
+        }
+
+        .signature-container {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 12px rgba(195, 59, 80, 0.45));
+        }
+
+        .signature-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .calligraphy-stroke {
+            fill: none;
+            stroke: var(--accent-luminous-red);
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+        }
+
+        .scene.active .calligraphy-stroke {
+            animation: drawSignature 3.8s var(--transition-cinematic) forwards 0.4s;
+        }
+
+        @keyframes drawSignature {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .intro-subtitle {
+            font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(245, 235, 221, 0.85);
+            letter-spacing: 0.04em;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 1.4s ease, transform 1.4s var(--transition-cinematic);
+        }
+
+        .intro-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro-action {
+            margin-top: 1.25rem;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 1.2s ease, transform 1.2s var(--transition-cinematic);
+        }
+
+        .intro-action.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           4. SEGUNDA ESCENA: EL HILO Y EL PERGAMINO INTERACTIVO
+           ========================================================================== */
+        #scene-scroll-pull {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .parchment-stage {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .parchment-roll-wrapper {
+            position: relative;
+            width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 22px 35px rgba(0, 0, 0, 0.65));
+        }
+
+        .roll-cylinder-top {
+            width: 100%;
+            height: 34px;
+            background: linear-gradient(180deg, #DFD0BC 0%, #F5EBDD 35%, #E4D4BE 75%, #C6B299 100%);
+            border-radius: 17px;
+            position: relative;
+            z-index: 4;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.6), 0 4px 10px rgba(36, 11, 18, 0.4);
+        }
+
+        .roll-cylinder-top::before, .roll-cylinder-top::after,
+        .roll-cylinder-bottom::before, .roll-cylinder-bottom::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            width: 10px;
+            height: 26px;
+            background: linear-gradient(180deg, #8A6A52 0%, #594239 100%);
+            border-radius: 4px;
+        }
+        .roll-cylinder-top::before, .roll-cylinder-bottom::before { left: -6px; }
+        .roll-cylinder-top::after, .roll-cylinder-bottom::after { right: -6px; }
+
+        .roll-body-unfold {
+            width: 248px;
+            height: 12px;
+            background: linear-gradient(90deg, #E8DAC6 0%, #F5EBDD 15%, #F5EBDD 85%, #E8DAC6 100%);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            box-shadow: inset 0 8px 12px -6px rgba(89, 66, 57, 0.35), inset 0 -8px 12px -6px rgba(89, 66, 57, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .roll-hidden-lines {
+            width: 75%;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: opacity 0.3s ease;
+        }
+
+        .roll-hidden-lines span {
+            display: block;
+            height: 2px;
+            background-color: rgba(89, 66, 57, 0.22);
+            border-radius: 2px;
+        }
+        .roll-hidden-lines span:nth-child(2) { width: 88%; }
+        .roll-hidden-lines span:nth-child(3) { width: 94%; }
+        .roll-hidden-lines span:nth-child(4) { width: 70%; }
+
+        .roll-cylinder-bottom {
+            width: 100%;
+            height: 36px;
+            background: linear-gradient(180deg, #D5C3AC 0%, #F5EBDD 40%, #DFCEB7 80%, #B8A389 100%);
+            border-radius: 18px;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .ribbon-band {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-dark-red) 0%, var(--accent-luminous-red) 50%, var(--accent-dark-red) 100%);
+            z-index: 5;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            box-shadow: 0 0 10px rgba(125, 30, 50, 0.5);
+        }
+
+        .ribbon-knot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 22px;
+            background: var(--accent-luminous-red);
+            border-radius: 8px;
+            z-index: 6;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .thread-interactive-area {
+            position: relative;
+            width: 120px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: grab;
+            z-index: 10;
+            margin-top: -4px;
+        }
+
+        .thread-interactive-area:active {
+            cursor: grabbing;
+        }
+
+        .red-thread-line {
+            width: 2.5px;
+            height: 65px;
+            background: linear-gradient(180deg, var(--accent-dark-red), var(--accent-luminous-red));
+            box-shadow: 0 0 8px rgba(195, 59, 80, 0.6);
+            border-radius: 2px;
+            transform-origin: top center;
+        }
+
+        .thread-tassel {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #E05368, var(--accent-luminous-red) 60%, var(--accent-dark-red) 100%);
+            box-shadow: 0 0 16px rgba(195, 59, 80, 0.75);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: subtlePulse 2.4s infinite ease-in-out;
+        }
+
+        .thread-tassel::after {
+            content: '';
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(195, 59, 80, 0.65); }
+            50% { transform: scale(1.12); box-shadow: 0 0 22px rgba(195, 59, 80, 0.95); }
+        }
+
+        .pull-instruction {
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: rgba(245, 235, 221, 0.85);
+            letter-spacing: 0.05em;
+            text-align: center;
+            transition: opacity 0.4s ease;
+        }
+
+        /* ==========================================================================
+           5. EXPERIENCIA DE LECTURA: REPRODUCTOR YOUTUBE + CARTA + FOTOGRAFÍA PLAYA
+           ========================================================================== */
+        #scene-experience {
+            justify-content: flex-start;
+            padding: 2.5rem 1rem 5rem 1rem;
+            gap: 3.5rem;
+        }
+
+        .music-bar-wrapper {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .minimal-player {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: rgba(53, 16, 27, 0.88);
+            border: 1px solid rgba(195, 59, 80, 0.38);
+            padding: 0.65rem 1.35rem;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .player-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 235, 221, 0.25);
+            background-color: rgba(125, 30, 50, 0.5);
+            color: var(--text-light-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .player-btn:hover, .player-btn:focus-visible {
+            background-color: var(--accent-luminous-red);
+            border-color: var(--accent-luminous-red);
+            outline: none;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            padding-right: 0.35rem;
+        }
+
+        .player-title {
+            font-size: 0.95rem;
+            color: var(--text-light-cream);
+            letter-spacing: 0.03em;
+        }
+
+        .player-status-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .player-status-text {
+            font-size: 0.78rem;
+            font-style: italic;
+            color: rgba(245, 235, 221, 0.7);
+        }
+
+        .yt-hidden-container {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0.01;
+            pointer-events: none;
+            bottom: 0;
+            right: 0;
+            overflow: hidden;
+        }
+
+        .sound-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 12px;
+        }
+
+        .sound-bars span {
+            width: 2px;
+            height: 3px;
+            background-color: var(--accent-luminous-red);
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .minimal-player.is-playing .sound-bars span:nth-child(1) {
+            animation: eqBar 0.9s infinite ease-in-out;
+        }
+        .minimal-player.is-playing .sound-bars span:nth-child(2) {
+            animation: eqBar 0.65s infinite ease-in-out 0.2s;
+        }
+        .minimal-player.is-playing .sound-bars span:nth-child(3) {
+            animation: eqBar 1.1s infinite ease-in-out 0.35s;
+        }
+        .minimal-player.is-playing .sound-bars span:nth-child(4) {
+            animation: eqBar 0.75s infinite ease-in-out 0.1s;
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 3px; }
+            50% { height: 12px; }
+        }
+
+        /* ==========================================================================
+           6. TERCERA ESCENA: LA CARTA CON FOTOS PEQUEÑAS COMO COMPLEMENTO
+           ========================================================================== */
+        .letter-parchment {
+            width: 100%;
+            max-width: 680px;
+            background-color: var(--parchment-cream);
+            color: var(--text-warm-brown);
+            border-radius: 14px;
+            padding: clamp(2.25rem, 6vw, 4.25rem) clamp(1.5rem, 5.5vw, 3.75rem);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.55),
+                0 4px 16px rgba(0, 0, 0, 0.25),
+                inset 0 0 40px rgba(196, 176, 151, 0.25);
+            position: relative;
+        }
+
+        .letter-parchment::before,
+        .letter-parchment::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            right: -6px;
+            height: 16px;
+            background: linear-gradient(180deg, #E2D2BC 0%, #F5EBDD 50%, #D4C1A9 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(36, 11, 18, 0.3);
+        }
+
+        .letter-parchment::before { top: -8px; }
+        .letter-parchment::after { bottom: -8px; }
+
+        .letter-title {
+            font-family: var(--font-serif-display);
+            font-size: clamp(2rem, 6vw, 2.75rem);
+            font-weight: 600;
+            color: var(--accent-dark-red);
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .letter-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.45rem;
+        }
+
+        .letter-paragraph {
+            font-family: var(--font-letter-body);
+            font-size: clamp(1.06rem, 3.8vw, 1.18rem);
+            line-height: 1.85;
+            color: var(--text-warm-brown);
+            font-weight: 400;
+            
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.9s ease, transform 0.9s var(--transition-cinematic);
+        }
+
+        .letter-paragraph.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pequeñas fotografías complementarias integradas delicadamente dentro del rollo */
+        .inline-keepsake-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.9rem;
+            margin: 0.45rem 0;
+            flex-wrap: wrap;
+        }
+
+        .mini-polaroid {
+            width: 108px;
+            background-color: #FAF4EB;
+            padding: 6px 6px 16px 6px;
+            border-radius: 4px;
+            box-shadow: 0 6px 16px rgba(89, 66, 57, 0.22);
+            border: 1px solid rgba(89, 66, 57, 0.14);
+            cursor: pointer;
+            transition: transform 0.35s var(--transition-cinematic), box-shadow 0.35s ease;
+        }
+
+        .mini-polaroid:nth-child(odd) {
+            transform: rotate(-2.2deg);
+        }
+
+        .mini-polaroid:nth-child(even) {
+            transform: rotate(2.2deg);
+        }
+
+        .mini-polaroid:hover {
+            transform: scale(1.06) rotate(0deg);
+            box-shadow: 0 10px 22px rgba(89, 66, 57, 0.32);
+        }
+
+        .mini-polaroid img {
+            width: 100%;
+            height: 108px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .letter-closing {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .letter-closing-phrase {
+            font-family: var(--font-letter-body);
+            font-style: italic;
+            font-size: clamp(1.08rem, 3.8vw, 1.2rem);
+            color: var(--text-warm-brown);
+        }
+
+        .letter-signature {
+            font-family: var(--font-handwriting);
+            font-size: clamp(2rem, 6.5vw, 2.5rem);
+            font-weight: 600;
+            color: var(--accent-dark-red);
+            margin-top: 0.25rem;
+        }
+
+        /* ==========================================================================
+           7. CUARTA ESCENA: FOTOGRAFÍA ÚNICA FRENTE AL MAR (ESTILO POLAROID)
+           ========================================================================== */
+        .memories-section {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .single-polaroid-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--parchment-cream);
+            padding: 1.15rem 1.15rem 2.25rem 1.15rem;
+            border-radius: 8px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: transform 0.5s var(--transition-cinematic), box-shadow 0.5s ease, opacity 0.9s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .single-polaroid-card.revealed {
+            opacity: 1;
+            transform: translateY(0) rotate(-0.6deg);
+        }
+
+        .single-polaroid-card:hover {
+            transform: translateY(-5px) rotate(0deg) scale(1.015) !important;
+            box-shadow: 0 28px 56px rgba(0, 0, 0, 0.65);
+        }
+
+        .polaroid-frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #EAE0D2;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(89, 66, 57, 0.14);
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid-dedication {
+            font-family: var(--font-letter-body);
+            font-style: italic;
+            font-size: clamp(1rem, 3.6vw, 1.12rem);
+            color: var(--text-warm-brown);
+            text-align: center;
+            line-height: 1.65;
+            padding: 0 0.35rem;
+        }
+
+        /* Modal Lightbox para ampliar cualquier fotografía al tocarla */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(20, 5, 10, 0.92);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-polaroid {
+            background-color: var(--parchment-cream);
+            padding: 1rem 1rem 2rem 1rem;
+            border-radius: 8px;
+            max-width: 92vw;
+            max-height: 86dvh;
+            width: 440px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transform: scale(0.94);
+            transition: transform 0.45s var(--transition-cinematic);
+        }
+
+        .lightbox-overlay.open .lightbox-polaroid {
+            transform: scale(1);
+        }
+
+        .lightbox-img-box {
+            width: 100%;
+            max-height: 62dvh;
+            background-color: #EAE0D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        .lightbox-img-box img {
+            width: 100%;
+            height: 100%;
+            max-height: 62dvh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            font-family: var(--font-letter-body);
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: var(--text-warm-brown);
+            text-align: center;
+            padding: 0 0.5rem;
+        }
+
+        .lightbox-close-hint {
+            position: absolute;
+            bottom: 1.5rem;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: rgba(245, 235, 221, 0.65);
+        }
+
+        /* ==========================================================================
+           8. BOTÓN HACIA LA SEXTA ESCENA Y ESCENA FINAL
+           ========================================================================== */
+        .final-trigger-wrapper {
+            margin-top: 1rem;
+            padding-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        #scene-final {
+            text-align: center;
+            gap: 2rem;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .final-heart-svg {
+            width: 64px;
+            height: 64px;
+            overflow: visible;
+            filter: drop-shadow(0 0 12px rgba(195, 59, 80, 0.55));
+        }
+
+        .final-heart-path {
+            fill: none;
+            stroke: var(--accent-luminous-red);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+        }
+
+        #scene-final.active .final-heart-path {
+            animation: drawFinalHeart 2.8s var(--transition-cinematic) forwards 0.5s;
+        }
+
+        @keyframes drawFinalHeart {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .final-message-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .final-primary {
+            font-family: var(--font-serif-display);
+            font-size: clamp(1.65rem, 5.5vw, 2.3rem);
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--text-light-cream);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1.4s ease, transform 1.4s var(--transition-cinematic);
+        }
+
+        .final-secondary {
+            font-family: var(--font-serif-display);
+            font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+            font-style: italic;
+            line-height: 1.6;
+            color: rgba(245, 235, 221, 0.82);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1.4s ease, transform 1.4s var(--transition-cinematic);
+        }
+
+        .final-signoff {
+            font-family: var(--font-handwriting);
+            font-size: clamp(1.85rem, 6vw, 2.35rem);
+            color: var(--accent-luminous-red);
+            margin-top: 0.75rem;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1.4s ease, transform 1.4s var(--transition-cinematic);
+        }
+
+        .final-revealed {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* ==========================================================================
+           9. ACCESIBILIDAD: MOVIMIENTO REDUCIDO (PREFERS-REDUCED-MOTION)
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.15ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .calligraphy-stroke,
+            .final-heart-path {
+                stroke-dashoffset: 0 !important;
+            }
+
+            .intro-subtitle,
+            .intro-action,
+            .letter-paragraph,
+            .single-polaroid-card,
+            .final-primary,
+            .final-secondary,
+            .final-signoff {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- ======================================================================
+             PRIMERA ESCENA: LA APARICIÓN
+             ====================================================================== -->
+        <section id="scene-intro" class="scene active" aria-label="Bienvenida para Darlyn">
+            <div class="signature-container">
+                <svg class="signature-svg" viewBox="0 0 420 140" role="img" aria-label="Darlyn">
+                    <!-- D -->
+                    <path class="calligraphy-stroke" d="M 65 32 C 62 65, 58 95, 55 112 M 42 42 C 75 24, 125 32, 122 72 C 119 106, 76 116, 46 108" />
+                    <!-- a -->
+                    <path class="calligraphy-stroke" style="animation-delay: 0.9s;" d="M 168 74 C 152 66, 134 78, 136 96 C 138 110, 156 110, 168 94 C 169 84, 170 76, 170 74 C 169 92, 171 106, 180 108" />
+                    <!-- r -->
+                    <path class="calligraphy-stroke" style="animation-delay: 1.4s;" d="M 192 108 C 194 92, 196 78, 197 72 C 203 78, 214 72, 220 71 C 217 86, 216 102, 224 108" />
+                    <!-- l -->
+                    <path class="calligraphy-stroke" style="animation-delay: 1.8s;" d="M 236 104 C 248 86, 264 46, 260 28 C 256 22, 248 34, 246 62 C 244 88, 245 106, 258 108" />
+                    <!-- y -->
+                    <path class="calligraphy-stroke" style="animation-delay: 2.2s;" d="M 274 74 C 273 92, 276 105, 286 105 C 296 105, 304 88, 306 74 C 304 98, 300 124, 288 132 C 278 138, 268 130, 276 118 C 284 108, 304 102, 316 98" />
+                    <!-- n -->
+                    <path class="calligraphy-stroke" style="animation-delay: 2.7s;" d="M 326 108 C 328 92, 330 78, 331 73 C 338 72, 349 71, 353 82 C 356 92, 354 106, 366 108 C 374 108, 382 102, 388 96" />
+                </svg>
+            </div>
+
+            <p id="intro-subtitle" class="intro-subtitle">dale click abajito jeje</p>
+
+            <div id="intro-action" class="intro-action">
+                <button id="btn-to-scroll" class="btn-minimal" type="button">Continuar</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SEGUNDA ESCENA: EL HILO Y EL PERGAMINO
+             ====================================================================== -->
+        <section id="scene-scroll-pull" class="scene" aria-label="Pergamino interactivo">
+            <div class="parchment-stage">
+                <div class="parchment-roll-wrapper" id="parchment-roll">
+                    <div class="ribbon-band" id="ribbon-band"></div>
+                    <div class="ribbon-knot" id="ribbon-knot"></div>
+
+                    <div class="roll-cylinder-top"></div>
+
+                    <div class="roll-body-unfold" id="roll-body">
+                        <div class="roll-hidden-lines" id="roll-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="roll-cylinder-bottom"></div>
+                </div>
+
+                <div class="thread-interactive-area" id="thread-handle" role="button" tabindex="0" aria-label="Jala el hilo o tócalo para abrir el pergamino">
+                    <div class="red-thread-line" id="red-thread"></div>
+                    <div class="thread-tassel" id="thread-tassel"></div>
+                </div>
+
+                <p class="pull-instruction" id="pull-instruction">Jala el hilo...</p>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TERCERA, CUARTA Y QUINTA ESCENA: MÚSICA, LA CARTA Y FOTOGRAFÍA PLAYA
+             ====================================================================== -->
+        <section id="scene-experience" class="scene" aria-label="Carta para Darlyn">
+            
+            <!-- REPRODUCTOR MUSICAL MINIMALISTA CON CANCIÓN DE YOUTUBE (2TRo33GqYhQ) -->
+            <div class="music-bar-wrapper">
+                <div class="minimal-player" id="music-player">
+                    <button type="button" class="player-btn" id="btn-play-pause" aria-label="Reproducir o pausar música">
+                        <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                        <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                        </svg>
+                    </button>
+
+                    <div class="player-info">
+                        <span class="player-title">Nuestra canción de fondo</span>
+                        <div class="player-status-row">
+                            <div class="sound-bars" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <span class="player-status-text" id="player-status">Toca para escuchar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor oculto para el reproductor de YouTube -->
+            <div class="yt-hidden-container" aria-hidden="true">
+                <div id="youtube-player"></div>
+            </div>
+
+            <!-- TERCERA ESCENA: LA CARTA COMPLETA CON FOTOS PEQUEÑAS COMO COMPLEMENTO -->
+            <article class="letter-parchment" aria-labelledby="letter-heading">
+                <h1 id="letter-heading" class="letter-title">Para Darlyn</h1>
+
+                <div class="letter-content">
+                    <p class="letter-paragraph">Sé que no ha pasado mucho tiempo y que, quizás, lo nuestro pudo haber sido un poco abrumador. Hace no tanto éramos prácticamente desconocidos, incluso compartiendo ese mismo espacio en la U que visitábamos día tras día. Y es curioso, ¿no?. Cómo se dan las cosas, cómo estábamos tan cerca pero a la vez sólo eramos desconocidos para el otro.</p>
+
+                    <p class="letter-paragraph">Nunca imaginé que este fin de año terminaría así. Conociéndote y descubriendo que puedo enamorarme un poquito más de alguien cada vez que la observo, la escucho o simplemente comparto un momento con ella.</p>
+
+                    <!-- Primer grupo de fotos pequeñas complementarias dentro del rollo -->
+                    <div class="inline-keepsake-row letter-paragraph">
+                        <div class="mini-polaroid zoomable-photo" data-src="beso.jpg" data-caption="Nosotros">
+                            <img src="beso.jpg" alt="Recuerdo juntos" loading="lazy">
+                        </div>
+                        <div class="mini-polaroid zoomable-photo" data-src="peluche.jpg" data-caption="Esos momentos contigo">
+                            <img src="peluche.jpg" alt="Recuerdo de compras" loading="lazy">
+                        </div>
+                        <div class="mini-polaroid zoomable-photo" data-src="abrazo1.jpg" data-caption="Tranquilidad a tu lado">
+                            <img src="abrazo1.jpg" alt="Abrazados" loading="lazy">
+                        </div>
+                    </div>
+
+                    <p class="letter-paragraph">De una forma muy especial, has ido llenando mi corazón de cariño. Con esos besos que terminan convirtiéndose en mordiscos, con tus chistes y tus formas de molestarme, cuando me enseñas las cosas que te gustan o, incluso, cuando simplemente te observo sin que te des cuenta y aquellos detalles tuyos que estoy seguro que no soy el único que nota y se fascina. Son pequeños momentos, quizás cotidianos para ti, pero que para mí han comenzado a significar muchísimo y han llenado mi corazón.</p>
+
+                    <p class="letter-paragraph">Es curioso cómo la vida puede ser tan injusta a veces y, aun así, tener maneras tan bonitas de sorprendernos. Nos pone bajo presión, nos cambia los planes y, de vez en cuando, nos regala experiencias que no sabíamos que necesitábamos. Esta vez, entre tantas cosas inesperadas, llegaste tú. Y mira, lograste callarme la boca. Demostrarme que sí existe alguien que pueda cautivar con una facilidad enorme a cualquiera. Cómo fue así conmigo hasta hace no mucho.</p>
+
+                    <!-- Segundo grupo de fotos pequeñas complementarias dentro del rollo -->
+                    <div class="inline-keepsake-row letter-paragraph">
+                        <div class="mini-polaroid zoomable-photo" data-src="abrazo2.jpg" data-caption="Cerca de ti">
+                            <img src="abrazo2.jpg" alt="Abrazados juntos" loading="lazy">
+                        </div>
+                        <div class="mini-polaroid zoomable-photo" data-src="cocina.jpg" data-caption="Momentos cotidianos">
+                            <img src="cocina.jpg" alt="En la cocina" loading="lazy">
+                        </div>
+                        <div class="mini-polaroid zoomable-photo" data-src="suelo.jpg" data-caption="Risas y locuras">
+                            <img src="suelo.jpg" alt="Momento divertido" loading="lazy">
+                        </div>
+                    </div>
+
+                    <p class="letter-paragraph">Quiero verte feliz. Quiero ser alguien que te haga sonreír, que te dé tranquilidad y con quien puedas vivir experiencias bonitas. Quiero seguir conociéndote, descubrir cada una de tus pequeñas particularidades y disfrutar de todo aquello que todavía nos queda por compartir y vivir.</p>
+
+                    <p class="letter-paragraph">Sé que quizás sea demasiado pronto para hablar de un "te amo" o de un "por siempre". No quiero apresurar las cosas ni llenarte de promesas que todavía puedan abrumarte o que no existen certeza alguna como conversamos una vez. Pero sí quiero que sepas algo, mientras me permitas formar parte de tu vida, mientras tu cariño por mí dure, voy a procurar que cada momento que compartamos valga la pena.</p>
+
+                    <p class="letter-paragraph">Gracias por dejarme conocerte, por cada beso, cada risa y cada momento compartido. Gracias por permitirme estar a tu lado y por ser alguien que desee estar a mí lado, a pesar de mis defectos.</p>
+
+                    <div class="letter-closing letter-paragraph">
+                        <p class="letter-closing-phrase">Con mucho cariño,</p>
+                        <p class="letter-signature">Cristian.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CUARTA ESCENA: UNA ÚNICA FOTOGRAFÍA FRENTE AL MAR -->
+            <section class="memories-section" aria-label="Fotografía frente al mar">
+                <div class="single-polaroid-card zoomable-photo" id="sea-polaroid" data-src="mar.png" data-caption="Te ví frente al mar y desee sacarte una foto, es de mis favoritas. Sé que te encanta la playa y complementan bien, te ves hermosa frente al mar">
+                    <div class="polaroid-frame">
+                        <img src="mar.png" alt="Darlyn frente al mar" loading="lazy">
+                    </div>
+                    <p class="polaroid-dedication">Te ví frente al mar y desee sacarte una foto, es de mis favoritas. Sé que te encanta la playa y complementan bien, te ves hermosa frente al mar</p>
+                </div>
+            </section>
+
+            <!-- BOTÓN HACIA LA SEXTA ESCENA -->
+            <div class="final-trigger-wrapper">
+                <button type="button" id="btn-to-final" class="btn-minimal">Una última cosita...</button>
+            </div>
+
+        </section>
+
+        <!-- ======================================================================
+             SEXTA ESCENA: LA SORPRESA FINAL
+             ====================================================================== -->
+        <section id="scene-final" class="scene" aria-label="Mensaje final para Darlyn">
+            <svg class="final-heart-svg" viewBox="0 0 100 90" role="img" aria-label="Corazón luminoso">
+                <path class="final-heart-path" d="M 50 80 C 50 80, 12 54, 12 30 C 12 16, 24 8, 36 12 C 44 15, 48 22, 50 26 C 52 22, 56 15, 64 12 C 76 8, 88 16, 88 30 C 88 54, 50 80, 50 80 Z" />
+            </svg>
+
+            <div class="final-message-group">
+                <p id="final-line-1" class="final-primary">Entre tantas casualidades, qué bonito que nos hayamos encontrado, Darlyn.</p>
+                <p id="final-line-2" class="final-secondary">Gracias por formar parte de este pequeño capítulo de mi vida.</p>
+                <p id="final-line-3" class="final-signoff">Con cariño, Cristian. ♡</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox para ampliar fotografías al tocarlas -->
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+        <div class="lightbox-polaroid" id="lightbox-card">
+            <div class="lightbox-img-box" id="lightbox-img-box"></div>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <span class="lightbox-close-hint">Toca en cualquier lugar para cerrar</span>
+    </div>
+
+    <!-- API oficial de YouTube para reproducir la canción elegida -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        // ======================================================================
+        // CONTROLADOR DE YOUTUBE (ID: 2TRo33GqYhQ)
+        // ======================================================================
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('youtube-player', {
+                height: '120',
+                width: '120',
+                videoId: '2TRo33GqYhQ',
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    loop: 1,
+                    playlist: '2TRo33GqYhQ',
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: () => {
+                        isYtReady = true;
+                        ytPlayer.setVolume(85);
+                    },
+                    onStateChange: (event) => {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            updatePlayerVisualState(true);
+                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                            updatePlayerVisualState(false);
+                        }
+                    }
+                }
+            });
+        }
+
+        function updatePlayerVisualState(playing) {
+            isPlaying = playing;
+            const musicPlayer = document.getElementById('music-player');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const playerStatus = document.getElementById('player-status');
+
+            if (!musicPlayer) return;
+
+            if (playing) {
+                musicPlayer.classList.add('is-playing');
+                iconPlay.style.display = 'none';
+                iconPause.style.display = 'block';
+                playerStatus.textContent = 'Reproduciendo...';
+            } else {
+                musicPlayer.classList.remove('is-playing');
+                iconPlay.style.display = 'block';
+                iconPause.style.display = 'none';
+                playerStatus.textContent = 'En pausa';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ======================================================================
+            // 1. GESTIÓN DE NAVEGACIÓN ENTRE ESCENAS
+            // ======================================================================
+            const scenes = {
+                intro: document.getElementById('scene-intro'),
+                scrollPull: document.getElementById('scene-scroll-pull'),
+                experience: document.getElementById('scene-experience'),
+                final: document.getElementById('scene-final')
+            };
+
+            function transitionToScene(targetSceneKey) {
+                Object.values(scenes).forEach(scene => {
+                    scene.classList.remove('active');
+                });
+
+                const nextScene = scenes[targetSceneKey];
+                if (nextScene) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => {
+                        nextScene.classList.add('active');
+                        if (targetSceneKey === 'experience') {
+                            initReadingObservers();
+                        } else if (targetSceneKey === 'final') {
+                            triggerFinalSequence();
+                        }
+                    }, 120);
+                }
+            }
+
+            // ======================================================================
+            // 2. PRIMERA ESCENA: LA APARICIÓN
+            // ======================================================================
+            const introSubtitle = document.getElementById('intro-subtitle');
+            const introAction = document.getElementById('intro-action');
+            const btnToScroll = document.getElementById('btn-to-scroll');
+
+            setTimeout(() => {
+                introSubtitle.classList.add('visible');
+            }, 3400);
+
+            setTimeout(() => {
+                introAction.classList.add('visible');
+            }, 4600);
+
+            btnToScroll.addEventListener('click', () => {
+                transitionToScene('scrollPull');
+            });
+
+            // ======================================================================
+            // 3. SEGUNDA ESCENA: INTERACCIÓN REAL CON POINTER EVENTS (HILO Y PERGAMINO)
+            // ======================================================================
+            const threadHandle = document.getElementById('thread-handle');
+            const redThread = document.getElementById('red-thread');
+            const threadTassel = document.getElementById('thread-tassel');
+            const rollBody = document.getElementById('roll-body');
+            const rollLines = document.getElementById('roll-lines');
+            const ribbonBand = document.getElementById('ribbon-band');
+            const ribbonKnot = document.getElementById('ribbon-knot');
+            const pullInstruction = document.getElementById('pull-instruction');
+
+            let isDragging = false;
+            let startY = 0;
+            let currentPull = 0;
+            let hasMovedSignificantly = false;
+            let isUnfoldingComplete = false;
+
+            const MAX_PULL_DISTANCE = 150;
+
+            function updateParchmentPhysics(pullPx) {
+                const clampedPull = Math.max(0, Math.min(pullPx, MAX_PULL_DISTANCE));
+                const progress = clampedPull / MAX_PULL_DISTANCE;
+
+                redThread.style.height = `${65 + clampedPull * 0.55}px`;
+                threadTassel.style.transform = `translateY(${clampedPull * 0.15}px) scale(${1 + progress * 0.12})`;
+
+                if (progress > 0.15) {
+                    const ribbonFade = Math.max(0, 1 - (progress - 0.15) * 2.5);
+                    ribbonBand.style.opacity = ribbonFade;
+                    ribbonKnot.style.opacity = ribbonFade;
+                    ribbonKnot.style.transform = `translate(-50%, -50%) scale(${1 + progress * 0.4})`;
+                } else {
+                    ribbonBand.style.opacity = 1;
+                    ribbonKnot.style.opacity = 1;
+                    ribbonKnot.style.transform = 'translate(-50%, -50%) scale(1)';
+                }
+
+                const targetHeight = 12 + (progress * 210);
+                rollBody.style.height = `${targetHeight}px`;
+
+                rollLines.style.opacity = progress > 0.25 ? (progress - 0.25) * 1.1 : 0;
+                pullInstruction.style.opacity = Math.max(0.2, 1 - progress * 1.2);
+            }
+
+            function completeUnfoldingAnimation() {
+                if (isUnfoldingComplete) return;
+                isUnfoldingComplete = true;
+                isDragging = false;
+
+                rollBody.style.transition = 'height 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+                redThread.style.transition = 'height 0.6s ease, opacity 0.5s ease';
+                ribbonBand.style.opacity = '0';
+                ribbonKnot.style.opacity = '0';
+                pullInstruction.style.opacity = '0';
+
+                rollBody.style.height = '260px';
+                rollLines.style.opacity = '0.75';
+                redThread.style.opacity = '0';
+                threadTassel.style.opacity = '0';
+
+                setTimeout(() => {
+                    transitionToScene('experience');
+                }, 900);
+            }
+
+            function resetParchmentSpring() {
+                rollBody.style.transition = 'height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                redThread.style.transition = 'height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                threadTassel.style.transition = 'transform 0.5s ease';
+
+                updateParchmentPhysics(0);
+
+                setTimeout(() => {
+                    rollBody.style.transition = 'none';
+                    redThread.style.transition = 'none';
+                    threadTassel.style.transition = 'none';
+                }, 500);
+            }
+
+            threadHandle.addEventListener('pointerdown', (e) => {
+                if (isUnfoldingComplete) return;
+                isDragging = true;
+                hasMovedSignificantly = false;
+                startY = e.clientY;
+                
+                rollBody.style.transition = 'none';
+                redThread.style.transition = 'none';
+                threadTassel.style.transition = 'none';
+
+                threadHandle.setPointerCapture(e.pointerId);
+            });
+
+            threadHandle.addEventListener('pointermove', (e) => {
+                if (!isDragging || isUnfoldingComplete) return;
+                const deltaY = e.clientY - startY;
+
+                if (Math.abs(deltaY) > 6) {
+                    hasMovedSignificantly = true;
+                }
+
+                currentPull = Math.max(0, deltaY);
+                updateParchmentPhysics(currentPull);
+
+                if (currentPull >= MAX_PULL_DISTANCE * 0.82) {
+                    threadHandle.releasePointerCapture(e.pointerId);
+                    completeUnfoldingAnimation();
+                }
+            });
+
+            function handlePointerEnd(e) {
+                if (!isDragging || isUnfoldingComplete) return;
+                isDragging = false;
+
+                if (threadHandle.hasPointerCapture(e.pointerId)) {
+                    threadHandle.releasePointerCapture(e.pointerId);
+                }
+
+                if (!hasMovedSignificantly) {
+                    completeUnfoldingAnimation();
+                    return;
+                }
+
+                if (currentPull < MAX_PULL_DISTANCE * 0.82) {
+                    currentPull = 0;
+                    resetParchmentSpring();
+                }
+            }
+
+            threadHandle.addEventListener('pointerup', handlePointerEnd);
+            threadHandle.addEventListener('pointercancel', handlePointerEnd);
+
+            threadHandle.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    completeUnfoldingAnimation();
+                }
+            });
+
+            // ======================================================================
+            // 4. TERCERA Y CUARTA ESCENA: APARICIÓN PROGRESIVA AL LEER
+            // ======================================================================
+            function initReadingObservers() {
+                const revealElements = document.querySelectorAll('.letter-paragraph, .single-polaroid-card');
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('revealed');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        root: null,
+                        rootMargin: '0px 0px -30px 0px',
+                        threshold: 0.08
+                    });
+
+                    revealElements.forEach(el => observer.observe(el));
+                } else {
+                    revealElements.forEach(el => el.classList.add('revealed'));
+                }
+            }
+
+            // ======================================================================
+            // 5. AMPLIACIÓN DE FOTOGRAFÍAS (LIGHTBOX)
+            // ======================================================================
+            const zoomablePhotos = document.querySelectorAll('.zoomable-photo');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImgBox = document.getElementById('lightbox-img-box');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            zoomablePhotos.forEach(item => {
+                item.addEventListener('click', () => {
+                    const src = item.getAttribute('data-src');
+                    const caption = item.getAttribute('data-caption') || '';
+                    
+                    lightboxImgBox.innerHTML = '';
+                    lightboxCaption.textContent = caption;
+
+                    if (src) {
+                        const largeImg = document.createElement('img');
+                        largeImg.src = src;
+                        largeImg.alt = caption;
+                        lightboxImgBox.appendChild(largeImg);
+                    }
+
+                    lightbox.classList.add('open');
+                });
+            });
+
+            lightbox.addEventListener('click', () => {
+                lightbox.classList.remove('open');
+            });
+
+            // ======================================================================
+            // 6. BOTÓN DE REPRODUCCIÓN / PAUSA DE YOUTUBE
+            // ======================================================================
+            const btnPlayPause = document.getElementById('btn-play-pause');
+            const playerStatus = document.getElementById('player-status');
+
+            btnPlayPause.addEventListener('click', () => {
+                if (isYtReady && ytPlayer) {
+                    if (!isPlaying) {
+                        ytPlayer.playVideo();
+                        updatePlayerVisualState(true);
+                    } else {
+                        ytPlayer.pauseVideo();
+                        updatePlayerVisualState(false);
+                    }
+                } else {
+                    playerStatus.textContent = 'Cargando canción...';
+                }
+            });
+
+            // ======================================================================
+            // 7. SEXTA ESCENA: LA SORPRESA FINAL
+            // ======================================================================
+            const btnToFinal = document.getElementById('btn-to-final');
+            const finalLine1 = document.getElementById('final-line-1');
+            const finalLine2 = document.getElementById('final-line-2');
+            const finalLine3 = document.getElementById('final-line-3');
+
+            btnToFinal.addEventListener('click', () => {
+                transitionToScene('final');
+            });
+
+            function triggerFinalSequence() {
+                setTimeout(() => {
+                    finalLine1.classList.add('final-revealed');
+                }, 1400);
+
+                setTimeout(() => {
+                    finalLine2.classList.add('final-revealed');
+                }, 3100);
+
+                setTimeout(() => {
+                    finalLine3.classList.add('final-revealed');
+                }, 4800);
+            }
+        });
+    </script>
+</body>
+</html>
